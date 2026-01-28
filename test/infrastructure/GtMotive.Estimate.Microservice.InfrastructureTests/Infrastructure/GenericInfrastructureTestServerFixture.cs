@@ -24,8 +24,7 @@ namespace GtMotive.Estimate.Microservice.InfrastructureTests.Infrastructure
                 .UseDefaultServiceProvider(options => { options.ValidateScopes = true; })
                 .ConfigureAppConfiguration((context, builder) =>
                 {
-                    builder.AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
-                           .AddJsonFile($"appsettings.{context.HostingEnvironment.EnvironmentName}.json", optional: true, reloadOnChange: false);
+                    builder.AddJsonFile("appsettings.json", optional: false, reloadOnChange: false);
 
                     builder.AddInMemoryCollection(
                     [
