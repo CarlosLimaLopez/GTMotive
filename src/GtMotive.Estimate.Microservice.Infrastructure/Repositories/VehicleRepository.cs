@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Domain.Interfaces;
 using GtMotive.Estimate.Microservice.Domain.Vehicles;
@@ -41,6 +42,13 @@ namespace GtMotive.Estimate.Microservice.Infrastructure.MongoDb.Repositories
             var filter = Builders<Vehicle>.Filter.Eq(v => v.LicensePlate, licensePlate);
             var count = await _vehicles.CountDocumentsAsync(filter);
             return count > 0;
+        }
+
+        /// <inheritdoc/>
+        public async Task<IReadOnlyCollection<Vehicle>> GetAll()
+        {
+            var vehicles = await _vehicles.Find(_ => true).ToListAsync();
+            return vehicles.AsReadOnly();
         }
     }
 }

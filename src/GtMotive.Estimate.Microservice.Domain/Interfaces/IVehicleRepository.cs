@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Domain.Vehicles;
 
 namespace GtMotive.Estimate.Microservice.Domain.Interfaces
@@ -21,5 +22,11 @@ namespace GtMotive.Estimate.Microservice.Domain.Interfaces
         /// <param name="licensePlate">The license plate to check.</param>
         /// <returns>True if the license plate exists; otherwise, false.</returns>
         Task<bool> ExistsByLicensePlate(string licensePlate);
+
+        /// <summary>
+        /// Gets all vehicles from the repository.
+        /// </summary>
+        /// <returns>A collection of all vehicles.</returns>
+        Task<IReadOnlyCollection<Vehicle>> GetAll();
     }
 }

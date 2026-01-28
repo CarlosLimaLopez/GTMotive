@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Domain.Interfaces;
@@ -32,6 +33,21 @@ namespace GtMotive.Estimate.Microservice.FunctionalTests.Fakes
             var exists = _vehicles.Values.Any(v => string.Equals(v.LicensePlate, licensePlate, StringComparison.OrdinalIgnoreCase));
 
             return Task.FromResult(exists);
+        }
+
+        /// <inheritdoc/>
+        public Task<IReadOnlyCollection<Vehicle>> GetAll()
+        {
+            var vehicles = _vehicles.Values.ToList();
+            return Task.FromResult((IReadOnlyCollection<Vehicle>)vehicles.AsReadOnly());
+        }
+
+        /// <summary>
+        /// Clears all vehicles from the repository.
+        /// </summary>
+        public void Clear()
+        {
+            _vehicles.Clear();
         }
     }
 }

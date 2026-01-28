@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using GtMotive.Estimate.Microservice.Api.UseCases.CreateVehicle;
+using GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle;
+using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAllVehicles;
 
 namespace GtMotive.Estimate.Microservice.Api.Mappings
 {
@@ -14,7 +16,15 @@ namespace GtMotive.Estimate.Microservice.Api.Mappings
         /// </summary>
         public VehicleMappingProfile()
         {
+            // Request to Input mappings
             CreateMap<CreateVehicleRequest, CreateVehicleInput>();
+            CreateMap<GetAllVehiclesRequest, GetAllVehiclesInput>();
+
+            // Output to Response mappings
+            CreateMap<CreateVehicleOutput, CreateVehicleResponse>();
+            CreateMap<VehicleOutput, VehicleResponse>();
+            CreateMap<GetAllVehiclesOutput, GetAllVehiclesResponse>()
+                .ForMember(dest => dest.Vehicles, opt => opt.MapFrom(src => src.Vehicles));
         }
     }
 }
