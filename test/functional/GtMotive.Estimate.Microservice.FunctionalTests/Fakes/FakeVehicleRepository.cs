@@ -49,5 +49,15 @@ namespace GtMotive.Estimate.Microservice.FunctionalTests.Fakes
         {
             _vehicles.Clear();
         }
+
+        public Task<Vehicle> GetById(Guid vehicleId)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task Update(Vehicle vehicle)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

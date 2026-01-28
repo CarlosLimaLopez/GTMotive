@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAllVehicles;
+using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RentVehicle;
 using Microsoft.Extensions.DependencyInjection;
 
 [assembly: CLSCompliant(false)]
@@ -24,6 +25,7 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore
         {
             services.AddScoped<IUseCase<CreateVehicleInput>, CreateVehicleUseCase>();
             services.AddScoped<IUseCase<GetAllVehiclesInput>, GetAllVehiclesUseCase>();
+            services.AddScoped<IUseCase<RentVehicleInput>, RentVehicleUseCase>();
 
             return services;
         }

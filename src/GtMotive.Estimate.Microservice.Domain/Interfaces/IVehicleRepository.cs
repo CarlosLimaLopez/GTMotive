@@ -1,4 +1,7 @@
-﻿using System.Collections.Generic;
+﻿#nullable enable
+
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Domain.Vehicles;
 
@@ -28,5 +31,19 @@ namespace GtMotive.Estimate.Microservice.Domain.Interfaces
         /// </summary>
         /// <returns>A collection of all vehicles.</returns>
         Task<IReadOnlyCollection<Vehicle>> GetAll();
+
+        /// <summary>
+        /// Gets a vehicle by its identifier.
+        /// </summary>
+        /// <param name="vehicleId">The vehicle identifier.</param>
+        /// <returns>The vehicle if found; otherwise, null.</returns>
+        Task<Vehicle?> GetById(Guid vehicleId);
+
+        /// <summary>
+        /// Updates an existing vehicle in the repository.
+        /// </summary>
+        /// <param name="vehicle">The vehicle to update.</param>
+        /// <returns>A task that represents the asynchronous operation.</returns>
+        Task Update(Vehicle vehicle);
     }
 }

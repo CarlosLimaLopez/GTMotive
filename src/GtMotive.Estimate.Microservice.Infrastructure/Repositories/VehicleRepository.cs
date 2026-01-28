@@ -1,4 +1,6 @@
-﻿using System;
+﻿#nullable enable
+
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Domain.Interfaces;
@@ -49,6 +51,22 @@ namespace GtMotive.Estimate.Microservice.Infrastructure.MongoDb.Repositories
         {
             var vehicles = await _vehicles.Find(_ => true).ToListAsync();
             return vehicles.AsReadOnly();
+        }
+
+        /// <inheritdoc/>
+        public async Task<Vehicle?> GetById(Guid vehicleId)
+        {
+            var filter = Builders<Vehicle>.Filter.Eq(v => v.Id, vehicleId);
+            return await _vehicles.Find(filter).FirstOrDefaultAsync();
+        }
+
+        /// <inheritdoc/>
+        public async Task Update(Vehicle vehicle)
+        {
+            ArgumentNullException.ThrowIfNull(vehicle);
+
+            var filter = Builders<Vehicle>.Filter.Eq(v => v.Id, vehicle.Id);
+            await _vehicles.ReplaceOneAsync(filter, vehicle);
         }
     }
 }
