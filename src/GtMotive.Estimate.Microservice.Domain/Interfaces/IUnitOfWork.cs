@@ -3,14 +3,15 @@
 namespace GtMotive.Estimate.Microservice.Domain.Interfaces
 {
     /// <summary>
-    /// Unit Of Work. Should only be used by Use Cases.
+    /// Defines the Unit of Work pattern to coordinate transactions and changes in the repository.
     /// </summary>
     public interface IUnitOfWork
     {
         /// <summary>
-        /// Applies all database changes.
+        /// Commits all pending changes in the current transaction.
         /// </summary>
-        /// <returns>Number of affected rows.</returns>
-        Task<int> Save();
+        /// <returns>A task that represents the asynchronous commit operation.</returns>
+        /// <exception cref="System.ObjectDisposedException">Thrown when the Unit of Work has been disposed.</exception>
+        Task CommitAsync();
     }
 }
