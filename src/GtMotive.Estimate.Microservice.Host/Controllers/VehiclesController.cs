@@ -1,5 +1,6 @@
 ﻿using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Api.UseCases.CreateVehicle;
+using GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -27,6 +28,16 @@ namespace GtMotive.Estimate.Microservice.Host.Controllers
         public async Task<IActionResult> CreateVehicle([FromBody] CreateVehicleRequest request)
         {
             return await _mediator.Send(request);
+        }
+
+        /// <summary>
+        /// Gets all vehicles.
+        /// </summary>
+        /// <returns>A collection of all vehicles.</returns>
+        [HttpGet]
+        public async Task<IActionResult> GetAllVehicles()
+        {
+            return await _mediator.Send(new GetAllVehiclesRequest());
         }
     }
 }

@@ -4,7 +4,6 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Api.UseCases.CreateVehicle;
-using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle;
 using GtMotive.Estimate.Microservice.Domain;
 using GtMotive.Estimate.Microservice.FunctionalTests.Infrastructure;
 using Microsoft.AspNetCore.Http;
@@ -55,7 +54,7 @@ namespace GtMotive.Estimate.Microservice.FunctionalTests.Specs
             Assert.Equal(StatusCodes.Status201Created, result.StatusCode);
             Assert.NotNull(result.Location);
 
-            var output = result.Value as CreateVehicleOutput;
+            var output = result.Value as CreateVehicleResponse;
             Assert.NotNull(output);
             Assert.NotEqual(Guid.Empty, output.VehicleId);
 

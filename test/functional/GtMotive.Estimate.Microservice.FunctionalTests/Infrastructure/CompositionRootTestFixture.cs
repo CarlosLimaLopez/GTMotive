@@ -86,6 +86,19 @@ namespace GtMotive.Estimate.Microservice.FunctionalTests.Infrastructure
             await handlerAction.Invoke(handler);
         }
 
+        public Task ResetDatabaseAsync()
+        {
+            using var scope = _serviceProvider.CreateScope();
+            var repository = scope.ServiceProvider.GetRequiredService<IVehicleRepository>();
+
+            if (repository is FakeVehicleRepository fakeRepo)
+            {
+                fakeRepo.Clear();
+            }
+
+            return Task.CompletedTask;
+        }
+
         public void Dispose()
         {
             _serviceProvider.Dispose();
