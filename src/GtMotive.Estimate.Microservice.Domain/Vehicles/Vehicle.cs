@@ -21,11 +21,16 @@ namespace GtMotive.Estimate.Microservice.Domain.Vehicles
         {
             ValidateManufactureDate(manufactureDate);
 
+            ArgumentException.ThrowIfNullOrWhiteSpace(licensePlate);
+            ArgumentException.ThrowIfNullOrWhiteSpace(brand);
+            ArgumentException.ThrowIfNullOrWhiteSpace(model);
+
             Id = id != Guid.Empty ? id : throw new ArgumentException("Vehicle ID cannot be empty", nameof(id));
             ManufactureDate = manufactureDate;
-            LicensePlate = !string.IsNullOrWhiteSpace(licensePlate) ? licensePlate : throw new ArgumentException("License plate cannot be empty", nameof(licensePlate));
-            Brand = !string.IsNullOrWhiteSpace(brand) ? brand : throw new ArgumentException("Brand cannot be empty", nameof(brand));
-            Model = !string.IsNullOrWhiteSpace(model) ? model : throw new ArgumentException("Model cannot be empty", nameof(model));
+            LicensePlate = licensePlate;
+            Brand = brand;
+            Model = model;
+            IsRented = false;
         }
 
         /// <summary>
@@ -52,6 +57,39 @@ namespace GtMotive.Estimate.Microservice.Domain.Vehicles
         /// Gets the model of the vehicle.
         /// </summary>
         public string Model { get; init; }
+
+        /// <summary>
+        /// Gets a value indicating whether the vehicle is currently rented.
+        /// </summary>
+        public bool IsRented { get; private set; }
+
+        /// <summary>
+        /// Marks the vehicle as rented.
+        /// </summary>
+        /// <exception cref="DomainException">Thrown if the vehicle is already rented.</exception>
+        public void Rent()
+        {
+            if (IsRented)
+            {
+                throw new DomainException("Vehicle is already rented");
+            }
+
+            IsRented = true;
+        }
+
+        /// <summary>
+        /// Marks the vehicle as returned (available).
+        /// </summary>
+        /// <exception cref="DomainException">Thrown if the vehicle is not rented.</exception>
+        public void Return()
+        {
+            if (!IsRented)
+            {
+                throw new DomainException("Vehicle is not currently rented");
+            }
+
+            IsRented = false;
+        }
 
         /// <summary>
         /// Validates that the vehicle is no older than 5 years at the moment of creation.
