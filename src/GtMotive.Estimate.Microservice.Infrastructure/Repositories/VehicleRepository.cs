@@ -1,0 +1,46 @@
+﻿using System;
+using System.Threading.Tasks;
+using GtMotive.Estimate.Microservice.Domain.Interfaces;
+using GtMotive.Estimate.Microservice.Domain.Vehicles;
+using GtMotive.Estimate.Microservice.Infrastructure.MongoDb.Settings;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+
+namespace GtMotive.Estimate.Microservice.Infrastructure.MongoDb.Repositories
+{
+    /// <summary>
+    /// MongoDB implementation of the Vehicle repository.
+    /// </summary>
+    public sealed class VehicleRepository : IVehicleRepository
+    {
+        private readonly IMongoCollection<Vehicle> _vehicles;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VehicleRepository"/> class.
+        /// </summary>
+        /// <param name="mongoService">The MongoDB service.</param>
+        /// <param name="settings">The MongoDB settings.</param>
+        public VehicleRepository(MongoService mongoService, IOptions<MongoDbSettings> settings)
+        {
+            ArgumentNullException.ThrowIfNull(mongoService);
+            ArgumentNullException.ThrowIfNull(settings);
+
+            var database = mongoService.MongoClient.GetDatabase(settings.Value.MongoDbDatabaseName);
+            _vehicles = database.GetCollection<Vehicle>("vehicles");
+        }
+
+        /// <inheritdoc/>
+        public async Task Add(Vehicle vehicle)
+        {
+            await _vehicles.InsertOneAsync(vehicle);
+        }
+
+        /// <inheritdoc/>
+        public async Task<bool> ExistsByLicensePlate(string licensePlate)
+        {
+            var filter = Builders<Vehicle>.Filter.Eq(v => v.LicensePlate, licensePlate);
+            var count = await _vehicles.CountDocumentsAsync(filter);
+            return count > 0;
+        }
+    }
+}

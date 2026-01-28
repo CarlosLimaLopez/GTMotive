@@ -54,6 +54,7 @@ if (!builder.Environment.IsDevelopment())
 }
 
 builder.Services.AddControllers();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
