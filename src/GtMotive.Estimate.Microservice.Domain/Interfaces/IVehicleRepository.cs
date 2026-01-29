@@ -40,6 +40,13 @@ namespace GtMotive.Estimate.Microservice.Domain.Interfaces
         Task<Vehicle?> GetById(Guid vehicleId);
 
         /// <summary>
+        /// Gets all vehicles that can be retired.
+        /// A vehicle is retirable if it is older than 5 years, not retired, and not currently rented.
+        /// </summary>
+        /// <returns>A collection of vehicles that meet the retirement criteria.</returns>
+        Task<IReadOnlyCollection<Vehicle>> GetRetirableVehicles();
+
+        /// <summary>
         /// Updates an existing vehicle in the repository.
         /// </summary>
         /// <param name="vehicle">The vehicle to update.</param>

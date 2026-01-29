@@ -61,6 +61,20 @@ namespace GtMotive.Estimate.Microservice.Infrastructure.MongoDb.Repositories
         }
 
         /// <inheritdoc/>
+        public async Task<IReadOnlyCollection<Vehicle>> GetRetirableVehicles()
+        {
+            var fiveYearsAgo = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-5));
+
+            var filter = Builders<Vehicle>.Filter.And(
+                Builders<Vehicle>.Filter.Lt(v => v.ManufactureDate, fiveYearsAgo),
+                Builders<Vehicle>.Filter.Eq(v => v.IsRetired, false),
+                Builders<Vehicle>.Filter.Eq(v => v.IsRented, false));
+
+            var vehicles = await _vehicles.Find(filter).ToListAsync();
+            return vehicles.AsReadOnly();
+        }
+
+        /// <inheritdoc/>
         public async Task Update(Vehicle vehicle)
         {
             ArgumentNullException.ThrowIfNull(vehicle);

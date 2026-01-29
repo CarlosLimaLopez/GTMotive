@@ -5,6 +5,7 @@ using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CompleteRental;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAllVehicles;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RentVehicle;
+using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RetireOldVehicles;
 using Microsoft.Extensions.DependencyInjection;
 
 [assembly: CLSCompliant(false)]
@@ -28,6 +29,7 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore
             services.AddScoped<IUseCase<GetAllVehiclesInput>, GetAllVehiclesUseCase>();
             services.AddScoped<IUseCase<RentVehicleInput>, RentVehicleUseCase>();
             services.AddScoped<IUseCase<CompleteRentalInput>, CompleteRentalUseCase>();
+            services.AddScoped<IUseCase<RetireOldVehiclesInput>, RetireOldVehiclesUseCase>();
 
             return services;
         }

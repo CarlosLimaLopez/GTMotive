@@ -31,6 +31,7 @@ namespace GtMotive.Estimate.Microservice.Domain.Vehicles
             Brand = brand;
             Model = model;
             IsRented = false;
+            IsRetired = false;
         }
 
         /// <summary>
@@ -64,6 +65,11 @@ namespace GtMotive.Estimate.Microservice.Domain.Vehicles
         public bool IsRented { get; private set; }
 
         /// <summary>
+        /// Gets a value indicating whether the vehicle has been retired from the fleet.
+        /// </summary>
+        public bool IsRetired { get; private set; }
+
+        /// <summary>
         /// Marks the vehicle as rented.
         /// </summary>
         /// <exception cref="DomainException">Thrown if the vehicle is already rented.</exception>
@@ -89,6 +95,32 @@ namespace GtMotive.Estimate.Microservice.Domain.Vehicles
             }
 
             IsRented = false;
+        }
+
+        /// <summary>
+        /// Retires the vehicle from the fleet.
+        /// A vehicle can only be retired if it is older than 5 years and is not currently rented.
+        /// </summary>
+        /// <exception cref="DomainException">Thrown if the vehicle cannot be retired.</exception>
+        public void Retire()
+        {
+            if (IsRetired)
+            {
+                throw new DomainException("Vehicle is already retired");
+            }
+
+            if (IsRented)
+            {
+                throw new DomainException("Cannot retire a vehicle that is currently rented");
+            }
+
+            var fiveYearsAgo = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-5));
+            if (ManufactureDate >= fiveYearsAgo)
+            {
+                throw new DomainException("Vehicle is not old enough to be retired (must be older than 5 years)");
+            }
+
+            IsRetired = true;
         }
 
         /// <summary>
