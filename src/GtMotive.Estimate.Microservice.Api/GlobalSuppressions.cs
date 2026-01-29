@@ -6,3 +6,4 @@
 using System.Diagnostics.CodeAnalysis;
 
 [assembly: SuppressMessage("StyleCop.CSharp.SpacingRules", "SA1010:Opening square brackets should be spaced correctly", Justification = "simple assignation with brackets", Scope = "member", Target = "~P:GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles.GetAllVehiclesResponse.Vehicles")]
+[assembly: SuppressMessage("StyleCop.CSharp.SpacingRules", "SA1010:Opening square brackets should be spaced correctly", Justification = "simple assignation with brackets", Scope = "member", Target = "~P:GtMotive.Estimate.Microservice.Api.UseCases.RetireOldVehicles.RetireOldVehiclesResponse.RetiredVehicles")]

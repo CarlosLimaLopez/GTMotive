@@ -59,5 +59,10 @@ namespace GtMotive.Estimate.Microservice.FunctionalTests.Fakes
         {
             throw new NotImplementedException();
         }
+
+        public Task<IReadOnlyCollection<Vehicle>> GetRetirableVehicles()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
