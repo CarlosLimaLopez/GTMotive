@@ -9,34 +9,30 @@ namespace GtMotive.Estimate.Microservice.Api.UseCases.RentVehicle
     /// <remarks>
     /// Initializes a new instance of the <see cref="RentVehicleResponse"/> class.
     /// </remarks>
-    /// <param name="rentalId">The rental identifier.</param>
-    /// <param name="vehicleId">The vehicle identifier.</param>
-    /// <param name="customerId">The customer identifier.</param>
-    /// <param name="startDate">The rental start date.</param>
-    public sealed class RentVehicleResponse(Guid rentalId, Guid vehicleId, string customerId, DateOnly startDate)
+    public sealed record RentVehicleResponse
     {
         /// <summary>
         /// Gets the rental identifier.
         /// </summary>
         [Required]
-        public Guid RentalId { get; } = rentalId;
+        public Guid RentalId { get; init; }
 
         /// <summary>
         /// Gets the vehicle identifier.
         /// </summary>
         [Required]
-        public Guid VehicleId { get; } = vehicleId;
+        public Guid VehicleId { get; init; }
 
         /// <summary>
         /// Gets the customer identifier.
         /// </summary>
         [Required]
-        public string CustomerId { get; } = customerId;
+        public string CustomerId { get; init; } = string.Empty;
 
         /// <summary>
         /// Gets the rental start date.
         /// </summary>
         [Required]
-        public DateOnly StartDate { get; } = startDate;
+        public DateOnly StartDate { get; init; }
     }
 }

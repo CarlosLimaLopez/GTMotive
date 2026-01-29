@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles
 {
@@ -13,19 +14,20 @@ namespace GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles
     /// <param name="licensePlate">The license plate.</param>
     /// <param name="brand">The brand.</param>
     /// <param name="model">The model.</param>
-    public sealed class VehicleResponse(System.Guid id, System.DateOnly manufactureDate, string licensePlate, string brand, string model)
+    /// <param name="currentRentalId">The active rental identifier if the vehicle is rented.</param>
+    public sealed class VehicleResponse(Guid id, DateOnly manufactureDate, string licensePlate, string brand, string model, Guid? currentRentalId)
     {
         /// <summary>
         /// Gets the vehicle identifier.
         /// </summary>
         [Required]
-        public System.Guid Id { get; } = id;
+        public Guid Id { get; } = id;
 
         /// <summary>
         /// Gets the manufacture date.
         /// </summary>
         [Required]
-        public System.DateOnly ManufactureDate { get; } = manufactureDate;
+        public DateOnly ManufactureDate { get; } = manufactureDate;
 
         /// <summary>
         /// Gets the license plate.
@@ -44,5 +46,10 @@ namespace GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles
         /// </summary>
         [Required]
         public string Model { get; } = model;
+
+        /// <summary>
+        /// Gets the active rental identifier if the vehicle is rented; otherwise, null.
+        /// </summary>
+        public Guid? CurrentRentalId { get; } = currentRentalId;
     }
 }

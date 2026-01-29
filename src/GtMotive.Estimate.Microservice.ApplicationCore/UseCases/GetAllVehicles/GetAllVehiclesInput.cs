@@ -3,7 +3,7 @@
     /// <summary>
     /// Input for GetAllVehicles use case.
     /// </summary>
-    public sealed class GetAllVehiclesInput : IUseCaseInput
+    public sealed record GetAllVehiclesInput : IUseCaseInput
     {
     }
 }

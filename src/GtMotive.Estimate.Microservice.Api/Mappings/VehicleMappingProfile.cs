@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
+using GtMotive.Estimate.Microservice.Api.UseCases.CompleteRental;
 using GtMotive.Estimate.Microservice.Api.UseCases.CreateVehicle;
 using GtMotive.Estimate.Microservice.Api.UseCases.GetAllVehicles;
 using GtMotive.Estimate.Microservice.Api.UseCases.RentVehicle;
+using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CompleteRental;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAllVehicles;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RentVehicle;
@@ -22,6 +24,7 @@ namespace GtMotive.Estimate.Microservice.Api.Mappings
             CreateMap<CreateVehicleRequest, CreateVehicleInput>();
             CreateMap<GetAllVehiclesRequest, GetAllVehiclesInput>();
             CreateMap<RentVehicleRequest, RentVehicleInput>();
+            CreateMap<CompleteRentalRequest, CompleteRentalInput>();
 
             // Output to Response mappings
             CreateMap<CreateVehicleOutput, CreateVehicleResponse>();
@@ -29,6 +32,7 @@ namespace GtMotive.Estimate.Microservice.Api.Mappings
             CreateMap<GetAllVehiclesOutput, GetAllVehiclesResponse>()
                 .ForMember(dest => dest.Vehicles, opt => opt.MapFrom(src => src.Vehicles));
             CreateMap<RentVehicleOutput, RentVehicleResponse>();
+            CreateMap<CompleteRentalOutput, CompleteRentalResponse>();
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿#nullable enable
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.Domain.Interfaces;
 using GtMotive.Estimate.Microservice.Domain.Rentals;
@@ -53,10 +55,37 @@ namespace GtMotive.Estimate.Microservice.Infrastructure.MongoDb.Repositories
 
             var filter = Builders<Rental>.Filter.And(
                 Builders<Rental>.Filter.Eq(r => r.CustomerId, customerId),
-                Builders<Rental>.Filter.Eq(r => r.IsActive, true));
+                Builders<Rental>.Filter.Eq(r => r.EndDate, null));
 
             var count = await _rentals.CountDocumentsAsync(filter);
             return count > 0;
+        }
+
+        /// <inheritdoc/>
+        public async Task<IReadOnlyDictionary<Guid, Rental>> GetActiveRentalsByVehicleIds(Guid[] vehicleIds)
+        {
+            ArgumentNullException.ThrowIfNull(vehicleIds);
+
+            if (vehicleIds.Length == 0)
+            {
+                return new Dictionary<Guid, Rental>();
+            }
+
+            var filter = Builders<Rental>.Filter.And(
+                Builders<Rental>.Filter.In(r => r.VehicleId, vehicleIds),
+                Builders<Rental>.Filter.Eq(r => r.EndDate, null));
+
+            var activeRentals = await _rentals.Find(filter).ToListAsync();
+
+            return activeRentals.ToDictionary(r => r.VehicleId, r => r);
+        }
+
+        /// <inheritdoc/>
+        public async Task Update(Rental rental)
+        {
+            ArgumentNullException.ThrowIfNull(rental);
+            var filter = Builders<Rental>.Filter.Eq(r => r.Id, rental.Id);
+            await _rentals.ReplaceOneAsync(filter, rental);
         }
     }
 }
