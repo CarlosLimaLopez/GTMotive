@@ -31,7 +31,10 @@ namespace GtMotive.Estimate.Microservice.Host.DependencyInjection
             var databaseName = configuration["MongoDb:HangfireDatabaseName"]
                 ?? throw new InvalidOperationException("Hangfire database name is not configured.");
 
-            var mongoClient = new MongoClient(mongoConnectionString);
+            var mongoClientSettings = MongoClientSettings.FromConnectionString(mongoConnectionString);
+            mongoClientSettings.ServerSelectionTimeout = TimeSpan.FromSeconds(20); // Tiempo de espera para que el Replica Set esté listo
+
+            var mongoClient = new MongoClient(mongoClientSettings);
 
             var storageOptions = new MongoStorageOptions
             {
@@ -39,7 +42,9 @@ namespace GtMotive.Estimate.Microservice.Host.DependencyInjection
                 {
                     MigrationStrategy = new MigrateMongoMigrationStrategy(),
                     BackupStrategy = new CollectionMongoBackupStrategy()
-                }
+                },
+                CheckConnection = false,
+                MigrationLockTimeout = TimeSpan.FromSeconds(30)
             };
 
             services.AddHangfire(config => config
@@ -53,9 +58,10 @@ namespace GtMotive.Estimate.Microservice.Host.DependencyInjection
         /// <summary>
         /// Configures recurring Hangfire jobs.
         /// </summary>
-        public static void ConfigureRecurringJobs()
+        /// <param name="recurringJobManager">The recurring job manager.</param>
+        public static void ConfigureRecurringJobs(IRecurringJobManager recurringJobManager)
         {
-            RecurringJob.AddOrUpdate<RetireOldVehiclesJob>(
+            recurringJobManager.AddOrUpdate<RetireOldVehiclesJob>(
                 "retire-old-vehicles-daily",
                 job => job.ExecuteAsync(),
                 Cron.Daily(0, 0),
