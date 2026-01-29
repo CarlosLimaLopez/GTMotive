@@ -63,7 +63,7 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle
 
             _logger.LogInformation("Vehicle created successfully with ID: {VehicleId}", vehicle.Id);
 
-            _outputPort.StandardHandle(new CreateVehicleOutput(vehicle.Id));
+            _outputPort.StandardHandle(new CreateVehicleOutput() { VehicleId = vehicle.Id });
         }
     }
 }

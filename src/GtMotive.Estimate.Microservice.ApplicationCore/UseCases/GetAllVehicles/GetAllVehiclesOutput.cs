@@ -8,12 +8,11 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAllVehicles
     /// <remarks>
     /// Initializes a new instance of the <see cref="GetAllVehiclesOutput"/> class.
     /// </remarks>
-    /// <param name="vehicles">The collection of vehicles.</param>
-    public sealed class GetAllVehiclesOutput(IReadOnlyCollection<VehicleOutput> vehicles) : IUseCaseOutput
+    public sealed record GetAllVehiclesOutput : IUseCaseOutput
     {
         /// <summary>
         /// Gets the collection of vehicles.
         /// </summary>
-        public IReadOnlyCollection<VehicleOutput> Vehicles { get; } = vehicles;
+        public IReadOnlyCollection<VehicleOutput> Vehicles { get; init; } = [];
     }
 }

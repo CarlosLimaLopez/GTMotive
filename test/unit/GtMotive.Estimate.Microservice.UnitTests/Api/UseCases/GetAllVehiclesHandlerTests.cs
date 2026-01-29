@@ -71,16 +71,21 @@ namespace GtMotive.Estimate.Microservice.UnitTests.Api.UseCases
                     brand: "Toyota",
                     model: "Corolla",
                     manufactureDate: DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
-                    licensePlate: "ABC123"),
+                    licensePlate: "ABC123",
+                    currentRentalId: null),
                 new(
                     id: Guid.NewGuid(),
                     brand: "Honda",
                     model: "Civic",
                     manufactureDate: DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-1)),
-                    licensePlate: "XYZ789")
+                    licensePlate: "XYZ789",
+                    currentRentalId: null)
             };
 
-            var expectedResult = new OkObjectResult(new GetAllVehiclesResponse(vehicles));
+            var expectedResult = new OkObjectResult(new GetAllVehiclesResponse
+            {
+                Vehicles = vehicles
+            });
 
             _mapperMock
                 .Setup(m => m.Map<GetAllVehiclesInput>(request))

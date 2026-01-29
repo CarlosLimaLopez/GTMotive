@@ -68,11 +68,13 @@ namespace GtMotive.Estimate.Microservice.UnitTests.ApplicationCore.UseCases.Crea
         public async Task ExecuteWithValidInputCreatesVehicleSuccessfully()
         {
             // Arrange
-            var input = new CreateVehicleInput(
-                DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
-                "ABC123",
-                "Toyota",
-                "Corolla");
+            var input = new CreateVehicleInput()
+            {
+                ManufactureDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
+                LicensePlate = "ABC123",
+                Brand = "Toyota",
+                Model = "Corolla"
+            };
 
             _vehicleRepositoryMock
                 .Setup(x => x.ExistsByLicensePlate(input.LicensePlate))
@@ -132,11 +134,13 @@ namespace GtMotive.Estimate.Microservice.UnitTests.ApplicationCore.UseCases.Crea
         public async Task ExecuteWhenLicensePlateAlreadyExistsCallsUnprocessableEntityHandle()
         {
             // Arrange
-            var input = new CreateVehicleInput(
-                DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
-                "ABC123",
-                "Toyota",
-                "Corolla");
+            var input = new CreateVehicleInput()
+            {
+                ManufactureDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
+                LicensePlate = "ABC123",
+                Brand = "Toyota",
+                Model = "Corolla"
+            };
 
             _vehicleRepositoryMock
                 .Setup(x => x.ExistsByLicensePlate(input.LicensePlate))
@@ -182,11 +186,13 @@ namespace GtMotive.Estimate.Microservice.UnitTests.ApplicationCore.UseCases.Crea
         public async Task ExecuteWhenCommitFailsThrowsException()
         {
             // Arrange
-            var input = new CreateVehicleInput(
-                DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
-                "ABC123",
-                "Toyota",
-                "Corolla");
+            var input = new CreateVehicleInput()
+            {
+                ManufactureDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
+                LicensePlate = "ABC123",
+                Brand = "Toyota",
+                Model = "Corolla"
+            };
 
             _vehicleRepositoryMock
                 .Setup(x => x.ExistsByLicensePlate(input.LicensePlate))
@@ -229,17 +235,21 @@ namespace GtMotive.Estimate.Microservice.UnitTests.ApplicationCore.UseCases.Crea
         public async Task ExecuteWithMultipleVehiclesGeneratesUniqueIds()
         {
             // Arrange
-            var input1 = new CreateVehicleInput(
-                DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
-                "ABC123",
-                "Toyota",
-                "Corolla");
+            var input1 = new CreateVehicleInput()
+            {
+                ManufactureDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
+                LicensePlate = "ABC123",
+                Brand = "Toyota",
+                Model = "Corolla"
+            };
 
-            var input2 = new CreateVehicleInput(
-                DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-1)),
-                "XYZ789",
-                "Honda",
-                "Civic");
+            var input2 = new CreateVehicleInput()
+            {
+                ManufactureDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-1)),
+                LicensePlate = "XYZ789",
+                Brand = "Honda",
+                Model = "Civic"
+            };
 
             _vehicleRepositoryMock
                 .Setup(x => x.ExistsByLicensePlate(It.IsAny<string>()))
@@ -275,11 +285,13 @@ namespace GtMotive.Estimate.Microservice.UnitTests.ApplicationCore.UseCases.Crea
         public async Task ExecuteWhenUnitOfWorkIsDisposedThrowsObjectDisposedException()
         {
             // Arrange
-            var input = new CreateVehicleInput(
-                DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
-                "ABC123",
-                "Toyota",
-                "Corolla");
+            var input = new CreateVehicleInput()
+            {
+                ManufactureDate = DateOnly.FromDateTime(DateTime.UtcNow.AddYears(-2)),
+                LicensePlate = "ABC123",
+                Brand = "Toyota",
+                Model = "Corolla"
+            };
 
             _vehicleRepositoryMock
                 .Setup(x => x.ExistsByLicensePlate(input.LicensePlate))

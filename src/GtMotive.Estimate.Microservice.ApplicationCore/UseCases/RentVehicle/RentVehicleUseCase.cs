@@ -67,8 +67,7 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RentVehicle
             var rental = new Rental(
                 Guid.NewGuid(),
                 input.CustomerId,
-                input.VehicleId,
-                input.StartDate);
+                input.VehicleId);
 
             await _rentalRepository.Add(rental);
             await _vehicleRepository.Update(vehicle);
@@ -80,11 +79,13 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RentVehicle
                 rental.Id);
 
             _outputPort.StandardHandle(
-                new RentVehicleOutput(
-                    rental.Id,
-                    rental.VehicleId,
-                    rental.CustomerId,
-                    rental.StartDate));
+                new RentVehicleOutput()
+                {
+                    RentalId = rental.Id,
+                    VehicleId = rental.VehicleId,
+                    CustomerId = rental.CustomerId,
+                    StartDate = rental.StartDate
+                });
         }
     }
 }

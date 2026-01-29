@@ -111,6 +111,7 @@ namespace GtMotive.Estimate.Microservice.FunctionalTests.Infrastructure
             services.AddBaseInfrastructure(true);
 
             services.AddSingleton<IVehicleRepository, FakeVehicleRepository>();
+            services.AddSingleton<IRentalRepository, FakeRentalRepository>();
             services.AddScoped<IUnitOfWork, FakeUnitOfWork>();
         }
     }

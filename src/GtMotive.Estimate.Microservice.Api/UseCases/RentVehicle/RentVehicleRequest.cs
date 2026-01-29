@@ -18,10 +18,5 @@ namespace GtMotive.Estimate.Microservice.Api.UseCases.RentVehicle
         /// Gets the customer identifier.
         /// </summary>
         public string CustomerId { get; init; } = string.Empty;
-
-        /// <summary>
-        /// Gets the rental start date.
-        /// </summary>
-        public DateOnly StartDate { get; init; }
     }
 }

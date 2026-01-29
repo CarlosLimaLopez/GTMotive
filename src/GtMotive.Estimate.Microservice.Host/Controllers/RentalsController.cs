@@ -1,4 +1,6 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
+using GtMotive.Estimate.Microservice.Api.UseCases.CompleteRental;
 using GtMotive.Estimate.Microservice.Api.UseCases.RentVehicle;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -27,6 +29,21 @@ namespace GtMotive.Estimate.Microservice.Host.Controllers
         public async Task<IActionResult> CreateRental([FromBody] RentVehicleRequest request)
         {
             return await _mediator.Send(request);
+        }
+
+        /// <summary>
+        /// Completes an existing rental.
+        /// </summary>
+        /// <param name="rentalId">The rental identifier.</param>
+        /// <returns>The completed rental information.</returns>
+        [HttpPut("{rentalId}/complete")]
+        public async Task<IActionResult> CompleteRental([FromRoute] Guid rentalId)
+        {
+            return await _mediator.Send(
+                new CompleteRentalRequest()
+                {
+                    RentalId = rentalId
+                });
         }
     }
 }

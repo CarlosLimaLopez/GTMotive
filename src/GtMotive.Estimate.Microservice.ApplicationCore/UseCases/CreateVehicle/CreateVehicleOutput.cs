@@ -8,12 +8,11 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle
     /// <remarks>
     /// Initializes a new instance of the <see cref="CreateVehicleOutput"/> class.
     /// </remarks>
-    /// <param name="vehicleId">The unique identifier of the created vehicle.</param>
-    public sealed class CreateVehicleOutput(Guid vehicleId) : IUseCaseOutput
+    public sealed class CreateVehicleOutput : IUseCaseOutput
     {
         /// <summary>
         /// Gets the unique identifier of the created vehicle.
         /// </summary>
-        public Guid VehicleId { get; } = vehicleId;
+        public Guid VehicleId { get; init; }
     }
 }

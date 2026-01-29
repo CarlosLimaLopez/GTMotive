@@ -64,13 +64,18 @@ namespace GtMotive.Estimate.Microservice.UnitTests.Api.UseCases
                 Model = "Corolla"
             };
 
-            var input = new CreateVehicleInput(
-                request.ManufactureDate,
-                request.LicensePlate,
-                request.Brand,
-                request.Model);
+            var input = new CreateVehicleInput()
+            {
+                ManufactureDate = request.ManufactureDate,
+                LicensePlate = request.LicensePlate,
+                Brand = request.Brand,
+                Model = request.Model
+            };
 
-            var output = new CreateVehicleOutput(Guid.NewGuid());
+            var output = new CreateVehicleOutput()
+            {
+                VehicleId = Guid.NewGuid()
+            };
 
             var expectedResult = new CreatedAtRouteResult(
                 "GetVehicleById",
@@ -123,11 +128,13 @@ namespace GtMotive.Estimate.Microservice.UnitTests.Api.UseCases
                 Model = "InvalidModel"
             };
 
-            var input = new CreateVehicleInput(
-                request.ManufactureDate,
-                request.LicensePlate,
-                request.Brand,
-                request.Model);
+            var input = new CreateVehicleInput()
+            {
+                ManufactureDate = request.ManufactureDate,
+                LicensePlate = request.LicensePlate,
+                Brand = request.Brand,
+                Model = request.Model
+            };
 
             var errorMessage = "The manufacture date cannot be in the future.";
 

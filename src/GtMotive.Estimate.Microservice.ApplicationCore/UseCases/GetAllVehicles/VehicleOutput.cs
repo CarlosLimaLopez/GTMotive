@@ -5,39 +5,36 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAllVehicles
     /// <summary>
     /// Represents a vehicle in the output.
     /// </summary>
-    /// <remarks>
-    /// Initializes a new instance of the <see cref="VehicleOutput"/> class.
-    /// </remarks>
-    /// <param name="id">The vehicle identifier.</param>
-    /// <param name="manufactureDate">The manufacture date.</param>
-    /// <param name="licensePlate">The license plate.</param>
-    /// <param name="brand">The brand.</param>
-    /// <param name="model">The model.</param>
-    public sealed class VehicleOutput(Guid id, DateOnly manufactureDate, string licensePlate, string brand, string model)
+    public sealed record VehicleOutput
     {
         /// <summary>
         /// Gets the vehicle identifier.
         /// </summary>
-        public Guid Id { get; } = id;
+        public Guid Id { get; init; }
 
         /// <summary>
         /// Gets the manufacture date.
         /// </summary>
-        public DateOnly ManufactureDate { get; } = manufactureDate;
+        public DateOnly ManufactureDate { get; init; }
 
         /// <summary>
         /// Gets the license plate.
         /// </summary>
-        public string LicensePlate { get; } = licensePlate;
+        public string LicensePlate { get; init; } = string.Empty;
 
         /// <summary>
         /// Gets the brand.
         /// </summary>
-        public string Brand { get; } = brand;
+        public string Brand { get; init; } = string.Empty;
 
         /// <summary>
         /// Gets the model.
         /// </summary>
-        public string Model { get; } = model;
+        public string Model { get; init; } = string.Empty;
+
+        /// <summary>
+        /// Gets the active rental identifier if the vehicle is rented; otherwise, null.
+        /// </summary>
+        public Guid? CurrentRentalId { get; init; }
     }
 }
