@@ -1,0 +1,30 @@
+services:
+
+  mongodb:
+    image: mongo:latest
+    container_name: gtmotive-mongodb
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: echo "try { rs.status() } catch (err) { rs.initiate({_id:'rs0',members:[{_id:0,host:'mongodb:27017'}]}) }" | mongosh --quiet
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+      
+  gtmotive-host:
+    build:
+      context: ..
+      dockerfile: src/GtMotive.Estimate.Microservice.Host/Dockerfile
+    container_name: gtmotive-host
+    ports:
+      - "8080:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - MongoDb__ConnectionString=mongodb://mongodb:27017?connectTimeoutMS=10000&serverSelectionTimeoutMS=10000&directConnection=false
+      - MongoDb__MongoDbDatabaseName=gtmotive-estimate
+      - MongoDb__HangfireDatabaseName=gtmotive-hangfire
+    depends_on:
+      - mongodb
